@@ -1,61 +1,64 @@
+// ContentView.swift
+// FoundationModelsSample
 //
-//  ContentView.swift
-//  FoundationModelsSample
-//
-//  Created by 加藤雄輝 on 2026/04/01.
-//
+// Created by 加藤雄輝 on 2026/04/01.
 
 import SwiftUI
-import SwiftData
+import UIKit
+import FoundationModels
 
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
+    var body: some View {
+        if case .available = SystemLanguageModel.default.availability {
+            MainTabView()
+        } else {
+            ModelUnavailableView()
+        }
+    }
+}
+
+// MARK: - Main Tab View
+
+private struct MainTabView: View {
+    var body: some View {
+        TabView {
+            Tab("要約", systemImage: "doc.text.magnifyingglass") {
+                SummaryView()
+            }
+            Tab("翻訳", systemImage: "globe") {
+                TranslationView()
+            }
+            Tab("校正", systemImage: "checkmark.seal") {
+                ProofreadingView()
+            }
+            Tab("文章生成", systemImage: "sparkles") {
+                GenerationView()
+            }
+        }
+    }
+}
+
+// MARK: - Model Unavailable View
+
+private struct ModelUnavailableView: View {
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
-                    }
-                }
-                .onDelete(perform: deleteItems)
-            }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
+        ContentUnavailableView {
+            Label("Apple Intelligence が必要です", systemImage: "brain.head.profile")
+        } description: {
+            Text("このアプリは Apple Intelligence 対応デバイスで動作します。\n設定 > Apple Intelligence & Siri から有効にしてください。")
+        } actions: {
+            Button("設定を開く") {
+                if let url = URL(string: UIApplication.openSettingsURLString) {
+                    openURL(url)
                 }
             }
-        } detail: {
-            Text("Select an item")
-        }
-    }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
-    }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
-            }
+            .buttonStyle(.borderedProminent)
         }
     }
 }
 
 #Preview {
     ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
 }
