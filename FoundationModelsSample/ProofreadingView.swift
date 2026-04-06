@@ -28,8 +28,7 @@ struct ProofreadingView: View {
     @State private var errorMessage: String?
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
+        ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
 
                     FeatureHeaderView(
@@ -102,9 +101,6 @@ struct ProofreadingView: View {
                 }
                 .padding()
             }
-            .navigationTitle("校正")
-            .navigationBarTitleDisplayMode(.large)
-        }
     }
 
     private func proofread() {

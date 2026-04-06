@@ -46,8 +46,7 @@ struct TranslationView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
+        ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
 
                     FeatureHeaderView(
@@ -118,12 +117,9 @@ struct TranslationView: View {
                 }
                 .padding()
             }
-            .navigationTitle("翻訳")
-            .navigationBarTitleDisplayMode(.large)
-            .onAppear {
-                if inputText.isEmpty {
-                    inputText = direction.sampleText
-                }
+        .onAppear {
+            if inputText.isEmpty {
+                inputText = direction.sampleText
             }
         }
     }

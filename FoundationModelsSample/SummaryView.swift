@@ -30,8 +30,7 @@ struct SummaryView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
+        ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
 
                     FeatureHeaderView(
@@ -97,9 +96,6 @@ struct SummaryView: View {
                 }
                 .padding()
             }
-            .navigationTitle("要約")
-            .navigationBarTitleDisplayMode(.large)
-        }
     }
 
     private func summarize() {

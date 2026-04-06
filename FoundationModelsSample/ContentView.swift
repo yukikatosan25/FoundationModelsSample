@@ -22,17 +22,20 @@ struct ContentView: View {
 private struct MainTabView: View {
     var body: some View {
         TabView {
-            Tab("要約", systemImage: "doc.text.magnifyingglass") {
-                SummaryView()
+            Tab("テキスト処理", systemImage: "doc.text") {
+                TextProcessingView()
             }
-            Tab("翻訳", systemImage: "globe") {
-                TranslationView()
+            Tab("分類", systemImage: "tag") {
+                ClassificationView()
             }
-            Tab("校正", systemImage: "checkmark.seal") {
-                ProofreadingView()
+            Tab("情報抽出", systemImage: "magnifyingglass.circle") {
+                ExtractionView()
             }
-            Tab("文章生成", systemImage: "sparkles") {
-                GenerationView()
+            Tab("対話", systemImage: "bubble.left.and.bubble.right") {
+                ConversationView()
+            }
+            Tab("コンテンツ", systemImage: "wand.and.stars") {
+                ContentGenerationView()
             }
         }
     }

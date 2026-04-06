@@ -56,8 +56,7 @@ struct GenerationView: View {
     private let presets = ["新製品リリース", "イベント告知", "AI技術の活用", "チーム紹介", "サービス更新"]
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
+        ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
 
                     FeatureHeaderView(
@@ -151,9 +150,6 @@ struct GenerationView: View {
                 }
                 .padding()
             }
-            .navigationTitle("文章生成")
-            .navigationBarTitleDisplayMode(.large)
-        }
     }
 
     private func generate() {
